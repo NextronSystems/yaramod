@@ -19,6 +19,7 @@ YaraFile::YaraFile(Features features)
 {
 	if (_Features & Features::VirusTotalOnly)
 		initializeVTSymbols();
+
 }
 
 YaraFile::YaraFile(const std::shared_ptr<TokenStream>& tokenStream, Features features)
@@ -30,6 +31,7 @@ YaraFile::YaraFile(const std::shared_ptr<TokenStream>& tokenStream, Features fea
 	, _ruleTrie()
 	, _Features(features)
 	, _vtSymbols()
+	, _thorSymbols()
 	, _deferredIncludes()
 {
 	if (_Features & Features::VirusTotalOnly)
@@ -45,6 +47,7 @@ YaraFile::YaraFile(YaraFile&& o) noexcept
 	, _ruleTrie(std::move(o._ruleTrie))
 	, _Features(std::move(o._Features))
 	, _vtSymbols(std::move(o._vtSymbols))
+	, _thorSymbols(std::move(o._thorSymbols))
 	, _deferredIncludes(std::move(o._deferredIncludes))
 {
 }
@@ -60,6 +63,7 @@ YaraFile& YaraFile::operator=(YaraFile&& o) noexcept
 	swap(_ruleTrie, o._ruleTrie);
 	swap(_Features, o._Features);
 	swap(_vtSymbols, o._vtSymbols);
+	swap(_thorSymbols, o._thorSymbols);
 	return *this;
 }
 
@@ -174,6 +178,25 @@ void YaraFile::initializeVTSymbols()
 		std::make_shared<ValueSymbol>("zillya", Expression::Type::String),
 		std::make_shared<ValueSymbol>("zonealarm", Expression::Type::String),
 		std::make_shared<ValueSymbol>("zoner", Expression::Type::String)
+	};
+}
+
+/**
+ * THOR symbols (Nextron)
+ */
+void YaraFile::initializeTHORSymbols()
+{
+	_thorSymbols = {
+		// THOR specific global variables
+		std::make_shared<ValueSymbol>("filename", Expression::Type::String),
+		std::make_shared<ValueSymbol>("extension", Expression::Type::String),
+		std::make_shared<ValueSymbol>("filepath", Expression::Type::String),
+		std::make_shared<ValueSymbol>("owner", Expression::Type::String),
+		std::make_shared<ValueSymbol>("group", Expression::Type::String),
+		std::make_shared<ValueSymbol>("filemode", Expression::Type::Int),
+		std::make_shared<ValueSymbol>("filetype", Expression::Type::String),
+		std::make_shared<ValueSymbol>("unpack_parent", Expression::Type::String),
+		std::make_shared<ValueSymbol>("unpack_source", Expression::Type::String),
 	};
 }
 

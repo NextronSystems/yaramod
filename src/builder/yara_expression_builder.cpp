@@ -1539,6 +1539,114 @@ YaraExpressionBuilder filesize()
 }
 
 /**
+ * Creates the expression with keyword @c filename.
+ *
+ * @return Builder.
+ */
+YaraExpressionBuilder filename()
+{
+	auto ts = std::make_shared<TokenStream>();
+	TokenIt token = ts->emplace_back(TokenType::FILENAME, "filename");
+	return YaraExpressionBuilder(std::move(ts), std::make_shared<FilenameExpression>(token), Expression::Type::String);
+}
+
+/**
+ * Creates the expression with keyword @c extension.
+ *
+ * @return Builder.
+ */
+YaraExpressionBuilder extension()
+{
+	auto ts = std::make_shared<TokenStream>();
+	TokenIt token = ts->emplace_back(TokenType::EXTENSION, "extension");
+	return YaraExpressionBuilder(std::move(ts), std::make_shared<ExtensionExpression>(token), Expression::Type::String);
+}
+
+/**
+ * Creates the expression with keyword @c filepath.
+ *
+ * @return Builder.
+ */
+YaraExpressionBuilder filepath()
+{
+	auto ts = std::make_shared<TokenStream>();
+	TokenIt token = ts->emplace_back(TokenType::FILEPATH, "filepath");
+	return YaraExpressionBuilder(std::move(ts), std::make_shared<FilepathExpression>(token), Expression::Type::String);
+}
+
+/**
+ * Creates the expression with keyword @c owner.
+ *
+ * @return Builder.
+ */
+YaraExpressionBuilder owner()
+{
+	auto ts = std::make_shared<TokenStream>();
+	TokenIt token = ts->emplace_back(TokenType::OWNER, "owner");
+	return YaraExpressionBuilder(std::move(ts), std::make_shared<OwnerExpression>(token), Expression::Type::String);
+}
+
+/**
+ * Creates the expression with keyword @c group.
+ *
+ * @return Builder.
+ */
+YaraExpressionBuilder group()
+{
+	auto ts = std::make_shared<TokenStream>();
+	TokenIt token = ts->emplace_back(TokenType::OWNER, "group");
+	return YaraExpressionBuilder(std::move(ts), std::make_shared<GroupExpression>(token), Expression::Type::String);
+}
+
+/**
+ * Creates the expression with keyword @c filemode.
+ *
+ * @return Builder.
+ */
+YaraExpressionBuilder filemode()
+{
+	auto ts = std::make_shared<TokenStream>();
+	TokenIt token = ts->emplace_back(TokenType::FILEMODE, "filemode");
+	return YaraExpressionBuilder(std::move(ts), std::make_shared<FilemodeExpression>(token), Expression::Type::Int);
+}
+
+/**
+ * Creates the expression with keyword @c filetype.
+ *
+ * @return Builder.
+ */
+YaraExpressionBuilder filetype()
+{
+	auto ts = std::make_shared<TokenStream>();
+	TokenIt token = ts->emplace_back(TokenType::FILETYPE, "filetype");
+	return YaraExpressionBuilder(std::move(ts), std::make_shared<FiletypeExpression>(token), Expression::Type::String);
+}
+
+/**
+ * Creates the expression with keyword @c unpack_parent.
+ *
+ * @return Builder.
+ */
+YaraExpressionBuilder unpack_parent()
+{
+	auto ts = std::make_shared<TokenStream>();
+	TokenIt token = ts->emplace_back(TokenType::UNPACK_PARENT, "unpack_parent");
+	return YaraExpressionBuilder(std::move(ts), std::make_shared<UnpackParentExpression>(token), Expression::Type::String);
+}
+
+/**
+ * Creates the expression with keyword @c unpack_source.
+ *
+ * @return Builder.
+ */
+YaraExpressionBuilder unpack_source()
+{
+	auto ts = std::make_shared<TokenStream>();
+	TokenIt token = ts->emplace_back(TokenType::UNPACK_SOURCE, "unpack_source");
+	return YaraExpressionBuilder(std::move(ts), std::make_shared<UnpackSourceExpression>(token), Expression::Type::String);
+}
+
+/**
  * Creates the expression with keyword @c entrypoint.
  *
  * @return Builder.

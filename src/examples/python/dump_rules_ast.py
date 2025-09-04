@@ -376,6 +376,33 @@ class Dumper(yaramod.ObservingVisitor):
     def visit_FilesizeExpression(self, expr):
         self.dump('Filesize', expr)
 
+    def visit_FilenameExpression(self, expr):
+        self.dump('Filename', expr)
+
+    def visit_ExtensionExpression(self, expr):
+        self.dump('Extension', expr)
+
+    def visit_FilepathExpression(self, expr):
+        self.dump('Filepath', expr)
+
+    def visit_OwnerExpression(self, expr):
+        self.dump('Owner', expr)
+
+    def visit_GroupExpression(self, expr):
+        self.dump('Group', expr)
+
+    def visit_FilemodeExpression(self, expr):
+        self.dump('Filemode', expr)
+
+    def visit_FiletypeExpression(self, expr):
+        self.dump('Filetype', expr)
+
+    def visit_UnpackParentExpression(self, expr):
+        self.dump('UnpackParent', expr)
+
+    def visit_UnpackSourceExpression(self, expr):
+        self.dump('UnpackSource', expr)
+
     def visit_EntrypointExpression(self, expr):
         self.dump('Entrypoint', expr)
 

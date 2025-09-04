@@ -530,6 +530,60 @@ public:
 		return {};
 	}
 
+	virtual yaramod::VisitResult visit(yaramod::FilenameExpression* expr) override
+	{
+		dump("Filename", expr);
+		return {};
+	}
+
+	virtual yaramod::VisitResult visit(yaramod::ExtensionExpression* expr) override
+	{
+		dump("Extension", expr);
+		return {};
+	}
+
+	virtual yaramod::VisitResult visit(yaramod::FilepathExpression* expr) override
+	{
+		dump("Filepath", expr);
+		return {};
+	}
+
+	virtual yaramod::VisitResult visit(yaramod::OwnerExpression* expr) override
+	{
+		dump("Owner", expr);
+		return {};
+	}
+
+	virtual yaramod::VisitResult visit(yaramod::GroupExpression* expr) override
+	{
+		dump("Group", expr);
+		return {};
+	}
+
+	virtual yaramod::VisitResult visit(yaramod::FilemodeExpression* expr) override
+	{
+		dump("Filemode", expr);
+		return {};
+	}
+
+	virtual yaramod::VisitResult visit(yaramod::FiletypeExpression* expr) override
+	{
+		dump("Filetype", expr);
+		return {};
+	}
+
+	virtual yaramod::VisitResult visit(yaramod::UnpackParentExpression* expr) override
+	{
+		dump("UnpackParent", expr);
+		return {};
+	}
+
+	virtual yaramod::VisitResult visit(yaramod::UnpackSourceExpression* expr) override
+	{
+		dump("UnpackSource", expr);
+		return {};
+	}
+
 	virtual yaramod::VisitResult visit(yaramod::EntrypointExpression* expr) override
 	{
 		dump("Entrypoint", expr);
