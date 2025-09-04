@@ -200,6 +200,15 @@ void addEnums(py::module& module)
 		.value("OpAt", TokenType::OP_AT)
 		.value("OpIn", TokenType::OP_IN)
 		.value("Filesize", TokenType::FILESIZE)
+		.value("Filename", TokenType::FILENAME)
+		.value("Extension", TokenType::EXTENSION)
+		.value("Filepath", TokenType::FILEPATH)
+		.value("Owner", TokenType::OWNER)
+		.value("Group", TokenType::GROUP)
+		.value("Filemode", TokenType::FILEMODE)
+		.value("Filetype", TokenType::FILETYPE)
+		.value("UnpackParent", TokenType::UNPACK_PARENT)
+		.value("UnpackSource", TokenType::UNPACK_SOURCE)
 		.value("Contains", TokenType::CONTAINS)
 		.value("Matches", TokenType::MATCHES)
 		.value("Icontains", TokenType::ICONTAINS)
@@ -775,6 +784,15 @@ void addExpressionClasses(py::module& module)
 
 	exprClass<KeywordExpression>(module, "KeywordExpression");
 	keywordClass<FilesizeExpression>(module, "FilesizeExpression");
+	keywordClass<FilenameExpression>(module, "FilenameExpression");
+	keywordClass<ExtensionExpression>(module, "ExtensionExpression");
+	keywordClass<FilepathExpression>(module, "FilepathExpression");
+	keywordClass<OwnerExpression>(module, "OwnerExpression");
+	keywordClass<GroupExpression>(module, "GroupExpression");
+	keywordClass<FilemodeExpression>(module, "FilemodeExpression");
+	keywordClass<FiletypeExpression>(module, "FiletypeExpression");
+	keywordClass<UnpackParentExpression>(module, "UnpackParentExpression");
+	keywordClass<UnpackSourceExpression>(module, "UnpackSourceExpression");
 	keywordClass<EntrypointExpression>(module, "EntrypointExpression");
 	keywordClass<AllExpression>(module, "AllExpression");
 	keywordClass<AnyExpression>(module, "AnyExpression");
@@ -991,6 +1009,16 @@ void addBuilderClasses(py::module& module)
 	module.def("all", &all);
 	module.def("any", &any);
 	module.def("them", &them);
+
+	module.def("filename", &filename);
+	module.def("extension", &extension);
+	module.def("filepath", &filepath);
+	module.def("owner", &owner);
+	module.def("group", &group);
+	module.def("filemode", &filemode);
+	module.def("filetype", &filetype);
+	module.def("unpack_parent", &unpack_parent);
+	module.def("unpack_source", &unpack_source);
 
 	module.def("regexp", &regexp);
 

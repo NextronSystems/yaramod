@@ -114,6 +114,7 @@ public:
 
 private:
 	void initializeVTSymbols();
+	void initializeTHORSymbols();
 
 	std::shared_ptr<TokenStream> _tokenStream; ///< tokenStream containing all the data in this Rule
 	std::vector<std::shared_ptr<Module>> _imports; ///< Imported modules
@@ -125,6 +126,7 @@ private:
 
 	Features _Features; ///< Determines which symbols are needed
 	std::vector<std::shared_ptr<Symbol>> _vtSymbols; ///< Virust Total symbols
+	std::vector<std::shared_ptr<Symbol>> _thorSymbols; ///< THOR symbols
 	std::vector<std::string> _deferredIncludes;
 };
 

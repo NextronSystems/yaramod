@@ -406,6 +406,15 @@ public:
 	virtual VisitResult visit(IntLiteralExpression*) override { return {}; }
 	virtual VisitResult visit(DoubleLiteralExpression*) override { return {}; }
 	virtual VisitResult visit(FilesizeExpression*) override { return {}; }
+	virtual VisitResult visit(FilenameExpression*) override { return {}; }
+	virtual VisitResult visit(ExtensionExpression*) override { return {}; }
+	virtual VisitResult visit(FilepathExpression*) override { return {}; }
+	virtual VisitResult visit(OwnerExpression*) override { return {}; }
+	virtual VisitResult visit(GroupExpression*) override { return {}; }
+	virtual VisitResult visit(FilemodeExpression*) override { return {}; }
+	virtual VisitResult visit(FiletypeExpression*) override { return {}; }
+	virtual VisitResult visit(UnpackParentExpression*) override { return {}; }
+	virtual VisitResult visit(UnpackSourceExpression*) override { return {}; }
 	virtual VisitResult visit(EntrypointExpression*) override { return {}; }
 	virtual VisitResult visit(AllExpression*) override { return {}; }
 	virtual VisitResult visit(AnyExpression*) override { return {}; }

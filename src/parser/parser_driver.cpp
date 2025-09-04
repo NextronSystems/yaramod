@@ -166,6 +166,17 @@ void ParserDriver::defineTokens()
 	_parser.token("iequals").symbol("IEQUALS").description("iequals").action([&](std::string_view str) -> Value { return emplace_back(TokenType::IEQUALS, std::string{str}); });
 	_parser.token("with").symbol("WITH").description("with").action([&](std::string_view str) -> Value { return emplace_back(TokenType::WITH, std::string{str}); });
 
+	// THOR
+	_parser.token("filename").symbol("FILENAME").description("filename").action([&](std::string_view str) -> Value { return emplace_back(TokenType::FILENAME, std::string{str}); });
+	_parser.token("extension").symbol("EXTENSION").description("extension").action([&](std::string_view str) -> Value { return emplace_back(TokenType::EXTENSION, std::string{str}); });
+	_parser.token("filepath").symbol("FILEPATH").description("filepath").action([&](std::string_view str) -> Value { return emplace_back(TokenType::FILEPATH, std::string{str}); });
+	_parser.token("owner").symbol("OWNER").description("owner").action([&](std::string_view str) -> Value { return emplace_back(TokenType::OWNER, std::string{str}); });
+	_parser.token("group").symbol("GROUP").description("group").action([&](std::string_view str) -> Value { return emplace_back(TokenType::GROUP, std::string{str}); });
+	_parser.token("filemode").symbol("FILEMODE").description("filemode").action([&](std::string_view str) -> Value { return emplace_back(TokenType::FILEMODE, std::string{str}); });
+	_parser.token("filetype").symbol("FILETYPE").description("filetype").action([&](std::string_view str) -> Value { return emplace_back(TokenType::FILETYPE, std::string{str}); });
+	_parser.token("unpack_parent").symbol("UNPACK_PARENT").description("unpack_parent").action([&](std::string_view str) -> Value { return emplace_back(TokenType::UNPACK_PARENT, std::string{str}); });
+	_parser.token("unpack_source").symbol("UNPACK_SOURCE").description("unpack_source").action([&](std::string_view str) -> Value { return emplace_back(TokenType::UNPACK_SOURCE, std::string{str}); });
+
 	// $include
 	_parser.token("include").symbol("INCLUDE_DIRECTIVE").description("include").enter_state("$include").action([&](std::string_view str) -> Value {
 		return emplace_back(TokenType::INCLUDE_DIRECTIVE, std::string{str});
@@ -1722,6 +1733,60 @@ void ParserDriver::defineGrammar()
 			auto output = std::make_shared<FilesizeExpression>(args[0].getTokenIt());
 			output->setType(Expression::Type::Int);
 			output->setTokenStream(currentTokenStream());
+			output->setUid(_uidGen.next());
+			return output;
+		})
+		.production("FILENAME", [&](auto&& args) -> Value {
+			auto output = std::make_shared<FilenameExpression>(args[0].getTokenIt());
+			output->setType(Expression::Type::String);
+			output->setUid(_uidGen.next());
+			return output;
+		})
+		.production("EXTENSION", [&](auto&& args) -> Value {
+			auto output = std::make_shared<ExtensionExpression>(args[0].getTokenIt());
+			output->setType(Expression::Type::String);
+			output->setUid(_uidGen.next());
+			return output;
+		})
+		.production("FILEPATH", [&](auto&& args) -> Value {
+			auto output = std::make_shared<FilepathExpression>(args[0].getTokenIt());
+			output->setType(Expression::Type::String);
+			output->setUid(_uidGen.next());
+			return output;
+		})
+		.production("OWNER", [&](auto&& args) -> Value {
+			auto output = std::make_shared<OwnerExpression>(args[0].getTokenIt());
+			output->setType(Expression::Type::String);
+			output->setUid(_uidGen.next());
+			return output;
+		})
+		.production("GROUP", [&](auto&& args) -> Value {
+			auto output = std::make_shared<GroupExpression>(args[0].getTokenIt());
+			output->setType(Expression::Type::String);
+			output->setUid(_uidGen.next());
+			return output;
+		})
+		.production("FILEMODE", [&](auto&& args) -> Value {
+			auto output = std::make_shared<FilemodeExpression>(args[0].getTokenIt());
+			output->setType(Expression::Type::Int);
+			output->setUid(_uidGen.next());
+			return output;
+		})
+		.production("FILETYPE", [&](auto&& args) -> Value {
+			auto output = std::make_shared<FiletypeExpression>(args[0].getTokenIt());
+			output->setType(Expression::Type::String);
+			output->setUid(_uidGen.next());
+			return output;
+		})
+		.production("UNPACK_PARENT", [&](auto&& args) -> Value {
+			auto output = std::make_shared<UnpackParentExpression>(args[0].getTokenIt());
+			output->setType(Expression::Type::String);
+			output->setUid(_uidGen.next());
+			return output;
+		})
+		.production("UNPACK_SOURCE", [&](auto&& args) -> Value {
+			auto output = std::make_shared<UnpackSourceExpression>(args[0].getTokenIt());
+			output->setType(Expression::Type::String);
 			output->setUid(_uidGen.next());
 			return output;
 		})

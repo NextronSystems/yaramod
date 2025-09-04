@@ -279,6 +279,17 @@ YaraExpressionBuilder any();
 YaraExpressionBuilder none();
 YaraExpressionBuilder them();
 
+// THOR
+YaraExpressionBuilder filename();
+YaraExpressionBuilder extension();
+YaraExpressionBuilder filepath();
+YaraExpressionBuilder owner();
+YaraExpressionBuilder group();
+YaraExpressionBuilder filemode();
+YaraExpressionBuilder filetype();
+YaraExpressionBuilder unpack_parent();
+YaraExpressionBuilder unpack_source();
+
 YaraExpressionBuilder regexp(const std::string& text, const std::string& suffixMods = std::string{});
 
 YaraExpressionBuilder var_def(const std::string& name, const YaraExpressionBuilder& expr);

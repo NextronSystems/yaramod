@@ -3566,4 +3566,213 @@ private:
 	TokenIt _right_bracket;
 };
 
+// THOR
+
+class FilenameExpression : public KeywordExpression
+{
+public:
+	FilenameExpression(TokenIt t)
+		: KeywordExpression(t)
+	{
+	}
+	FilenameExpression(const std::shared_ptr<TokenStream>& ts, TokenIt t)
+		: KeywordExpression(ts, t)
+	{
+	}
+
+	virtual VisitResult accept(Visitor* v) override
+	{
+		return v->visit(this);
+	}
+
+	virtual Expression::Ptr clone(const std::shared_ptr<TokenStream>& target) const override
+	{
+		return cloneAs<FilenameExpression>(target);
+	}
+};
+
+class ExtensionExpression : public KeywordExpression
+{
+public:
+	ExtensionExpression(TokenIt t)
+		: KeywordExpression(t)
+	{
+	}
+	ExtensionExpression(const std::shared_ptr<TokenStream>& ts, TokenIt t)
+		: KeywordExpression(ts, t)
+	{
+	}
+
+	virtual VisitResult accept(Visitor* v) override
+	{
+		return v->visit(this);
+	}
+
+	virtual Expression::Ptr clone(const std::shared_ptr<TokenStream>& target) const override
+	{
+		return cloneAs<ExtensionExpression>(target);
+	}
+};
+
+class FilepathExpression : public KeywordExpression
+{
+public:
+	FilepathExpression(TokenIt t)
+		: KeywordExpression(t)
+	{
+	}
+	FilepathExpression(const std::shared_ptr<TokenStream>& ts, TokenIt t)
+		: KeywordExpression(ts, t)
+	{
+	}
+
+	virtual VisitResult accept(Visitor* v) override
+	{
+		return v->visit(this);
+	}
+
+	virtual Expression::Ptr clone(const std::shared_ptr<TokenStream>& target) const override
+	{
+		return cloneAs<FilepathExpression>(target);
+	}
+};
+
+class OwnerExpression : public KeywordExpression
+{
+public:
+	OwnerExpression(TokenIt t)
+		: KeywordExpression(t)
+	{
+	}
+	OwnerExpression(const std::shared_ptr<TokenStream>& ts, TokenIt t)
+		: KeywordExpression(ts, t)
+	{
+	}
+
+	virtual VisitResult accept(Visitor* v) override
+	{
+		return v->visit(this);
+	}
+
+	virtual Expression::Ptr clone(const std::shared_ptr<TokenStream>& target) const override
+	{
+		return cloneAs<OwnerExpression>(target);
+	}
+};
+
+class GroupExpression : public KeywordExpression
+{
+public:
+	GroupExpression(TokenIt t)
+		: KeywordExpression(t)
+	{
+	}
+	GroupExpression(const std::shared_ptr<TokenStream>& ts, TokenIt t)
+		: KeywordExpression(ts, t)
+	{
+	}
+
+	virtual VisitResult accept(Visitor* v) override
+	{
+		return v->visit(this);
+	}
+
+	virtual Expression::Ptr clone(const std::shared_ptr<TokenStream>& target) const override
+	{
+		return cloneAs<GroupExpression>(target);
+	}
+};
+
+class FilemodeExpression : public KeywordExpression
+{
+public:
+	FilemodeExpression(TokenIt t)
+		: KeywordExpression(t)
+	{
+	}
+	FilemodeExpression(const std::shared_ptr<TokenStream>& ts, TokenIt t)
+		: KeywordExpression(ts, t)
+	{
+	}
+
+	virtual VisitResult accept(Visitor* v) override
+	{
+		return v->visit(this);
+	}
+
+	virtual Expression::Ptr clone(const std::shared_ptr<TokenStream>& target) const override
+	{
+		return cloneAs<FilemodeExpression>(target);
+	}
+};
+
+class FiletypeExpression : public KeywordExpression
+{
+public:
+	FiletypeExpression(TokenIt t)
+		: KeywordExpression(t)
+	{
+	}
+	FiletypeExpression(const std::shared_ptr<TokenStream>& ts, TokenIt t)
+		: KeywordExpression(ts, t)
+	{
+	}
+
+	virtual VisitResult accept(Visitor* v) override
+	{
+		return v->visit(this);
+	}
+
+	virtual Expression::Ptr clone(const std::shared_ptr<TokenStream>& target) const override
+	{
+		return cloneAs<FiletypeExpression>(target);
+	}
+};
+
+class UnpackParentExpression : public KeywordExpression
+{
+public:
+	UnpackParentExpression(TokenIt t)
+		: KeywordExpression(t)
+	{
+	}
+	UnpackParentExpression(const std::shared_ptr<TokenStream>& ts, TokenIt t)
+		: KeywordExpression(ts, t)
+	{
+	}
+
+	virtual VisitResult accept(Visitor* v) override
+	{
+		return v->visit(this);
+	}
+
+	virtual Expression::Ptr clone(const std::shared_ptr<TokenStream>& target) const override
+	{
+		return cloneAs<UnpackParentExpression>(target);
+	}
+};
+
+class UnpackSourceExpression : public KeywordExpression
+{
+public:
+	UnpackSourceExpression(TokenIt t)
+		: KeywordExpression(t)
+	{
+	}
+	UnpackSourceExpression(const std::shared_ptr<TokenStream>& ts, TokenIt t)
+		: KeywordExpression(ts, t)
+	{
+	}
+
+	virtual VisitResult accept(Visitor* v) override
+	{
+		return v->visit(this);
+	}
+
+	virtual Expression::Ptr clone(const std::shared_ptr<TokenStream>& target) const override
+	{
+		return cloneAs<UnpackSourceExpression>(target);
+	}
+};
+
 }
